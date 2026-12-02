@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm sản phẩm</title>
+</head>
+
+<body>
+
+<h2>THÊM SẢN PHẨM MỚI</h2>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+    <label>Tên sản phẩm:</label><br>
+    <input type="text" name="tensp" required>
+    <br><br>
+
+    <label>Mô tả:</label><br>
+    <textarea name="mota"></textarea>
+    <br><br>
+
+    <label>Giá sản phẩm:</label><br>
+    <input type="number" name="gia"
+           min="1" step="0.01" required>
+    <br><br>
+
+    <label>Số lượng:</label><br>
+    <input type="number" name="soluong"
+           min="0" required>
+    <br><br>
+
+    <button type="submit">Lưu sản phẩm</button>
+
+    <a href="{{ url_for('products.index') }}">
+        Quay lại
+    </a>
+
+</form>
+
+</body>
+</html>
