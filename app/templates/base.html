@@ -41,21 +41,71 @@
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="navbar-nav ms-auto">
 
+                    <!-- Trang chủ -->
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Trang chủ</a>
+                        <a class="nav-link" href="/">
+                            Trang chủ
+                        </a>
                     </li>
 
+                    <!-- Sản phẩm -->
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Sản phẩm</a>
+                        <a class="nav-link" href="#">
+                            Sản phẩm
+                        </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Đăng nhập</a>
-                    </li>
+                    <!-- Kiểm tra trạng thái đăng nhập -->
+                    {% if session.get('user_id') %}
+
+                        <li class="nav-item">
+                            <span class="nav-link text-warning">
+                                Xin chào, {{ session.get('user_name') }}
+                            </span>
+                        </li>
+
+                        <!-- Đăng xuất -->
+                        <li class="nav-item">
+                            <form
+                                action="{{ url_for('auth.logout') }}"
+                                method="POST"
+                                class="d-inline"
+                            >
+                                <button
+                                    type="submit"
+                                    class="nav-link btn btn-link"
+                                >
+                                    Đăng xuất
+                                </button>
+                            </form>
+                        </li>
+
+                    {% else %}
+
+                        <!-- Đăng nhập -->
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="{{ url_for('auth.login') }}"
+                            >
+                                Đăng nhập
+                            </a>
+                        </li>
+
+                        <!-- Đăng ký -->
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="{{ url_for('auth.register') }}"
+                            >
+                                Đăng ký
+                            </a>
+                        </li>
+
+                    {% endif %}
 
                 </ul>
             </div>
-
         </div>
     </nav>
 
