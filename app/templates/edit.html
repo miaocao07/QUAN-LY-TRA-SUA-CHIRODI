@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa sản phẩm</title>
+</head>
+
+<body>
+
+<h2>CẬP NHẬT SẢN PHẨM</h2>
+
+<form method="POST">
+
+    <label>Tên sản phẩm:</label><br>
+    <input type="text" name="tensp"
+           value="{{ product.tensp }}" required>
+    <br><br>
+
+    <label>Mô tả:</label><br>
+    <textarea name="mota">{{ product.mota or '' }}</textarea>
+    <br><br>
+
+    <label>Giá:</label><br>
+    <input type="number" name="gia"
+           value="{{ product.gia }}"
+           min="1" step="0.01" required>
+    <br><br>
+
+    <label>Số lượng:</label><br>
+    <input type="number" name="soluong"
+           value="{{ product.soluong }}"
+           min="0" required>
+    <br><br>
+
+    <button type="submit">Cập nhật</button>
+
+    <a href="{{ url_for('products.index') }}">
+        Quay lại
+    </a>
+
+</form>
+
+</body>
+</html>

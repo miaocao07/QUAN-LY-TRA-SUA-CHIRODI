@@ -12,8 +12,10 @@ def create_app():
     # Register routes
     from app.routes.main import main_bp
     from app.routes.auth import auth_bp
+    from app.routes.products import products_bp  # Thêm dòng này
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(products_bp)  # Thêm dòng này
 
     return app
