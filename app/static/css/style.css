@@ -1,0 +1,33 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf5;
+    color: #333;
+}
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #b87959,
+        #e8b89a
+    );
+    color: white;
+    padding: 100px 20px;
+}
+
+.product-card {
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    background-color: #f0e1d5;
+    color: #654936;
+}
